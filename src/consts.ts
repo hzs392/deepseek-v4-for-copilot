@@ -53,8 +53,8 @@ export const MODELS: ModelDefinition[] = [
 		family: 'deepseek',
 		version: 'v4.1',
 		detail: 'Vision and thinking mode',
-		maxInputTokens: 655360,
-		maxOutputTokens: 393216,
+		maxInputTokens: 983040,
+		maxOutputTokens: 65536,
 		capabilities: {
 			toolCalling: true,
 			imageInput: true,
@@ -84,8 +84,8 @@ export const MODELS: ModelDefinition[] = [
 		family: 'deepseek',
 		version: 'v4',
 		detail: 'Fast, general-purpose model',
-		maxInputTokens: 655360,
-		maxOutputTokens: 393216,
+		maxInputTokens: 983040,
+		maxOutputTokens: 65536,
 		capabilities: {
 			toolCalling: true,
 			imageInput: true,
@@ -115,8 +115,8 @@ export const MODELS: ModelDefinition[] = [
 		family: 'deepseek',
 		version: 'v4',
 		detail: 'Most capable reasoning model',
-		maxInputTokens: 655360,
-		maxOutputTokens: 393216,
+		maxInputTokens: 983040,
+		maxOutputTokens: 65536,
 		capabilities: {
 			toolCalling: true,
 			imageInput: true,
@@ -146,8 +146,8 @@ export const MODELS: ModelDefinition[] = [
 		family: 'deepseek',
 		version: 'v4',
 		detail: 'Experimental native vision model',
-		maxInputTokens: 655360,
-		maxOutputTokens: 393216,
+		maxInputTokens: 983040,
+		maxOutputTokens: 65536,
 		capabilities: {
 			toolCalling: true,
 			imageInput: true,

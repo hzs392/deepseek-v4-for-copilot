@@ -37,6 +37,21 @@ git merge upstream/main
 git checkout main && git merge sync/upstream-YYYY-MM-DD
 ```
 
+## Patches on top of upstream
+
+### 0.10.1 — context window aligned to 1M (founder 2026-12-27)
+
+- `src/consts.ts`: every model entry `maxInputTokens: 655360 → 983040`,
+  `maxOutputTokens: 393216 → 65536` (still sums to 1,048,576 = DeepSeek's 1M
+  context: CONTEXT LENGTH 1M / MAX OUTPUT 384K per api-docs.deepseek.com).
+- Upstream reserved 384K for thinking output (640K input); the old Copilot-hosted
+  deepseek-v4-flash declared 983040 input / 64K output. This restores that split so
+  VS Code's context indicator + auto-compaction see ~960K input instead of 640K.
+- Rebuild: `npm run compile` → `npx vsce package --readme-path dist/README.marketplace.md -o dist/`
+  (needs bash on PATH for the prepublish README script) → `code --install-extension dist/deepseek-v4-for-copilot-0.10.1.vsix --force`.
+- Guard: `scripts/check-vizards-extension.js` EXPECTED_VERSION is now 0.10.1.
+- Revert to upstream behaviour by dropping the consts.ts commit on rebase.
+
 ## Build + install locally
 
 ```powershell
