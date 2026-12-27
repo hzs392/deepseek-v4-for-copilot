@@ -52,6 +52,22 @@ git checkout main && git merge sync/upstream-YYYY-MM-DD
 - Guard: `scripts/check-vizards-extension.js` EXPECTED_VERSION is now 0.10.1.
 - Revert to upstream behaviour by dropping the consts.ts commit on rebase.
 
+**Why this split — historic evidence (11,415 `session.usage_record`s, all sessions):**
+
+| metric | value |
+|---|---|
+| output / request | p50 168 · p95 591 · p99 1,322 · p99.9 3,150 · **max 5,686** (0 requests > 8K) |
+| input / request | p50 272,654 · p95 531,692 · p99 593,223 · **max 615,589** (of the old 655,360 window = 94%) |
+| finishReason | tool_calls 11,154 · stop 260 · **length 0** |
+| reasoningEffort | high 11,261 / 11,414 |
+
+The agent workload is **input-bound** (p99 input is 593K — sessions run right at the old
+640K ceiling before compaction) and **output-tiny** (all-time max 5.7K per request).
+So the split maximises input (983,040 = 1.5x the old ceiling) while 65,536 output is
+11.3x the all-time max. Do not squeeze output further (16K = 2.8x max) for a ~2.5% window gain.
+If `live:output-truncated` (rsi-live, finishReason=length) ever fires, move to
+**917,504 / 131,072** (896K/128K) — one line in `src/consts.ts` then recompile/repackage/install.
+
 ## Build + install locally
 
 ```powershell
