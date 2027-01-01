@@ -240,7 +240,7 @@
     "@types/vscode": "^1.116.0",
     "@vscode/vsce": "4.0.0",
     "ovsx": "1.2.0",
-    "oxfmt": "^0.47.0",
+    "oxfmt": "^0.85.0",
     "oxlint": "^1.62.0",
     "typescript": "^6.0.3"
   }
